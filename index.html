@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>GenAI RAG Chat</title>
+  <style>
+    body { font-family: Arial; max-width: 700px; margin: auto; }
+    #chat { border: 1px solid #ccc; padding: 10px; height: 400px; overflow-y: auto; }
+    .user { font-weight: bold; color: blue; }
+    .bot { font-weight: bold; color: green; }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: blue;
+      color: white;
+      border-radius: 5px;
+      border: 0;
+      cursor: pointer;
+    }
+    h2{
+      font-family: "roboto", sans-serif;
+      font-weight: bold;
+      text-align: center;
+      color: blue;
+    }
+    input {
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      color: black;
+    }
+  </style>
+</head>
+<body>
+
+<h2>GenAI RAG Assistant</h2>
+
+<div id="chat"></div>
+<br/>
+
+<input id="message" type="text" placeholder="Ask something..." style="width:80%" />
+<button onclick="sendMessage()">Send</button>
+
+<script>
+  // STEP-6 support: persistent session
+  let sessionId = localStorage.getItem("sessionId");
+  if (!sessionId) {
+    sessionId = Date.now().toString();
+    localStorage.setItem("sessionId", sessionId);
+  }
+
+  async function sendMessage() {
+    const msgInput = document.getElementById("message");
+    const message = msgInput.value.trim();
+    if (!message) return;
+
+    const chat = document.getElementById("chat");
+
+    // Show user message
+    chat.innerHTML += `<p class="user">You: ${message}</p>`;
+    msgInput.value = "";
+
+    // Call backend API
+    const response = await fetch("http://127.0.0.1:8000/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        sessionId: sessionId,
+        message: message
+      })
+    });
+
+    const data = await response.json();
+
+    // Show assistant reply
+    chat.innerHTML += `<p class="bot">AI: ${data.reply}</p>`;
+    chat.scrollTop = chat.scrollHeight;
+  }
+</script>
+
+</body>
+</html>

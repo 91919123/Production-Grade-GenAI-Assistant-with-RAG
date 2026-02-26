@@ -1,0 +1,43 @@
+[
+    {
+      "title": "Reset Password",
+      "content": "Users can reset their password by navigating to Settings, selecting Security, and clicking on the Reset Password option. A verification code will be sent to the registered email address."
+    },
+    {
+      "title": "Change Registered Email",
+      "content": "To change the registered email address, users must go to Profile Settings and update their email. A verification link will be sent to the new email address to confirm the change."
+    },
+    {
+      "title": "Two-Factor Authentication",
+      "content": "Two-factor authentication can be enabled from the Security section in account settings. Once enabled, users will be required to enter a one-time code during login for additional security."
+    },
+    {
+      "title": "Account Deletion",
+      "content": "Account deletion is permanent and cannot be undone. Users must contact customer support and verify their identity before the account can be deleted."
+    },
+    {
+      "title": "Subscription Cancellation",
+      "content": "Users can cancel their subscription from the Billing section of their account. The subscription will remain active until the end of the current billing cycle."
+    },
+    {
+      "title": "Payment Failure",
+      "content": "If a payment fails, users will be notified via email. They can update their payment method from the Billing section to avoid service interruption."
+    },
+    {
+      "title": "Login Issues",
+      "content": "If users are unable to log in, they should first check their email and password. If the issue persists, they can use the Forgot Password option or contact support."
+    },
+    {
+      "title": "Profile Update",
+      "content": "Users can update their profile information such as name and profile picture from the Profile section. Changes are saved automatically."
+    },
+    {
+      "title": "Notification Settings",
+      "content": "Notification preferences can be managed from Settings. Users can choose to receive email or in-app notifications for important updates."
+    },
+    {
+      "title": "Privacy Settings",
+      "content": "Privacy settings allow users to control who can see their profile and activity. These options are available in the Privacy section of account settings."
+    }
+  ]
+  
